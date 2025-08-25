@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/theme/resource.dart';
+
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
 
@@ -11,6 +13,28 @@ class SplashScreen extends ConsumerStatefulWidget {
 class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   Widget build(BuildContext context) {
-    return Container();
+    return Scaffold(
+      body: Center(
+        child: Stack(
+          children: [
+            Image.asset(
+              R.ASSETS_IMAGES_BG_LOGIN_PNG,
+              width: double.infinity,
+              height: double.infinity,
+              fit: BoxFit.cover,
+            ),
+            Container(
+              constraints: BoxConstraints.expand(),
+              color: Colors.black.withAlpha(170),
+            ),
+            Center(
+              child: Image.asset(
+                R.ASSETS_IMAGES_LOGO_PNG,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
