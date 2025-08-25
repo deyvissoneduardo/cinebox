@@ -1,6 +1,8 @@
 import 'package:cinebox/ui/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
 
+import 'ui/core/theme/theme.dart';
+
 class CineboxMainApp extends StatelessWidget {
   const CineboxMainApp({super.key});
 
@@ -8,6 +10,7 @@ class CineboxMainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Cinebox',
+      theme: AppTheme.theme,
       routes: {
         '/': (context) => SplashScreen(),
       },
