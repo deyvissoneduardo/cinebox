@@ -27,7 +27,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<Result<Unit>> signIn() async {
-    final result = _googleSigninService.signIn();
+    final result = await _googleSigninService.signIn();
 
     switch (result) {
       case Success<String>(:final value):

@@ -54,26 +54,24 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     );
 
     return Scaffold(
-      body: Center(
-        child: Stack(
-          children: [
-            Image.asset(
-              R.ASSETS_IMAGES_BG_LOGIN_PNG,
-              width: double.infinity,
-              height: double.infinity,
-              fit: BoxFit.cover,
+      body: Stack(
+        children: [
+          Image.asset(
+            R.ASSETS_IMAGES_BG_LOGIN_PNG,
+            width: double.infinity,
+            height: double.infinity,
+            fit: BoxFit.cover,
+          ),
+          Container(
+            constraints: BoxConstraints.expand(),
+            color: Colors.black.withAlpha(170),
+          ),
+          Center(
+            child: Image.asset(
+              R.ASSETS_IMAGES_LOGO_PNG,
             ),
-            Container(
-              constraints: BoxConstraints.expand(),
-              color: Colors.black.withAlpha(170),
-            ),
-            Center(
-              child: Image.asset(
-                R.ASSETS_IMAGES_LOGO_PNG,
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
