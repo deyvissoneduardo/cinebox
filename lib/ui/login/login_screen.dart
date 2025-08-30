@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:cinebox/ui/login/commands/login_with_google_command.dart';
 import 'package:cinebox/ui/login/login_view_model.dart';
 import 'package:flutter/material.dart';
