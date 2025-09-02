@@ -23,7 +23,7 @@ class AuthRepositoryImpl implements AuthRepository {
        _authService = authServive;
 
   @override
-  Future<Result<bool>> isSignedIn() async {
+  Future<Result<bool>> isLogged() async {
     final resultToken = await _localStorageService.getIdToken();
     return switch (resultToken) {
       Success<String>() => Success(true),

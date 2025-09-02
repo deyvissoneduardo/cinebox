@@ -1,3 +1,5 @@
+import 'package:cinebox/core/result/result.dart';
+import 'package:cinebox/data/repositories/repositories_providers.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'check_user_logged_command.g.dart';
@@ -9,7 +11,11 @@ class CheckUserLoggedCommand extends _$CheckUserLoggedCommand {
 
   void execute() async {
     state = AsyncValue.loading();
-    await Future.delayed(const Duration(seconds: 2));
-    state = AsyncData(true);
+    final authRepository = ref.read(authRepositoryProvider);
+    final isLoggedResult = await authRepository.isLogged();
+    state = switch (isLoggedResult) {
+      Success<bool>(:final value) => AsyncData(value),
+      Failure<bool>(:final error) => AsyncError(error, StackTrace.current),
+    };
   }
 }

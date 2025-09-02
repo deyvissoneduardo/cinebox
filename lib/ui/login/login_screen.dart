@@ -1,3 +1,4 @@
+import 'package:cinebox/ui/core/widgets/loader_messages.dart';
 import 'package:cinebox/ui/login/commands/login_with_google_command.dart';
 import 'package:cinebox/ui/login/login_view_model.dart';
 import 'package:flutter/material.dart';
@@ -13,9 +14,22 @@ class LoginScreen extends ConsumerStatefulWidget {
   ConsumerState<ConsumerStatefulWidget> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends ConsumerState<LoginScreen> {
+class _LoginScreenState extends ConsumerState<LoginScreen>
+    with LoaderAndMessages {
   @override
   Widget build(BuildContext context) {
+    ref.listen(
+      loginWithGoogleCommandProvider,
+      (previous, state) {
+        state.whenOrNull(
+          data: (data) {
+            Navigator.pushReplacementNamed(context, '/home');
+          },
+          error: (error, stackTrace) =>
+              showErrorSnackbar('Error ao realizar login'),
+        );
+      },
+    );
     return Scaffold(
       body: Stack(
         children: [

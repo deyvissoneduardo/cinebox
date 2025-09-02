@@ -31,7 +31,7 @@ final class CheckUserLoggedCommandProvider
 }
 
 String _$checkUserLoggedCommandHash() =>
-    r'977a57264f76c6dfbda4afdfb01e805412f44a05';
+    r'e0a9897fcd07b1d2ce230e4d369067c8cc3471f1';
 
 abstract class _$CheckUserLoggedCommand extends $AsyncNotifier<bool?> {
   FutureOr<bool?> build();
