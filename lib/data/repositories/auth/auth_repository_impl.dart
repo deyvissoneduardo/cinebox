@@ -1,5 +1,8 @@
 import 'dart:developer';
 
+import 'package:cinebox/data/services/auth/auth_service.dart';
+import 'package:dio/dio.dart';
+
 import '../../../core/result/result.dart';
 import '../../exceptions/data_exception.dart';
 import '../../services/google_signin/google_signin_service.dart';
@@ -9,12 +12,15 @@ import './auth_repository.dart';
 class AuthRepositoryImpl implements AuthRepository {
   final LocalStorageService _localStorageService;
   final GoogleSigninService _googleSigninService;
+  final AuthService _authService;
 
   AuthRepositoryImpl({
     required LocalStorageService localStorageService,
     required GoogleSigninService googleSigninService,
+    required AuthService authServive,
   }) : _localStorageService = localStorageService,
-       _googleSigninService = googleSigninService;
+       _googleSigninService = googleSigninService,
+       _authService = authServive;
 
   @override
   Future<Result<bool>> isSignedIn() async {
@@ -31,8 +37,14 @@ class AuthRepositoryImpl implements AuthRepository {
 
     switch (result) {
       case Success<String>(:final value):
-        await _localStorageService.saveIdToken(value);
-        return successOfUnit();
+        try {
+          await _localStorageService.saveIdToken(value);
+          await _authService.auth();
+          return successOfUnit();
+        } on DioException catch (e, s) {
+          log('Error backend provider', error: e, stackTrace: s);
+          return Failure(DataException('Error backend provider'));
+        }
       case Failure<String>(:final error):
         log('Error ao salvar token google', error: error);
         return Failure(DataException('Error ao realizar login com google'));

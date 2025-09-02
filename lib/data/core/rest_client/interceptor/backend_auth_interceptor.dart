@@ -16,7 +16,7 @@ class BackendAuthInterceptor extends Interceptor {
     final localStorage = _ref.read(localStorageServiceProvider);
     final idToken = await localStorage.getIdToken();
     if (idToken case Success(value: final token)) {
-      options.headers['Authorrization'] = 'Bearer $token';
+      options.headers['Authorization'] = 'Bearer $token';
     }
     handler.next(options);
   }
