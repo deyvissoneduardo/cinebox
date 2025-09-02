@@ -31,8 +31,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
         next.whenOrNull(
           data: (data) {
             final path = switch (data) {
-              true => '/login',
-              false => '/home',
+              true => '/home',
+              false => '/login',
               _ => '',
             };
             if (path.isNotEmpty && context.mounted) {
