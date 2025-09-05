@@ -7,8 +7,8 @@ part 'movie_response.g.dart';
 @JsonSerializable()
 class MovieResponse {
   final int page;
-  final int totalResult;
-  final int totalpages;
+  final int? totalResult;
+  final int? totalpages;
   final List<MovieItem> results;
 
   factory MovieResponse.fromJson(Map<String, dynamic> json) =>
@@ -16,8 +16,8 @@ class MovieResponse {
 
   MovieResponse({
     required this.page,
-    required this.totalResult,
-    required this.totalpages,
+    this.totalResult,
+    this.totalpages,
     required this.results,
   });
 

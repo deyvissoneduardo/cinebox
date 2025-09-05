@@ -1,12 +1,12 @@
 import 'movie.dart';
 
-class MoviesByCategory {
+class MoviesByCategoryModel {
   final List<Movie> popularMovies;
   final List<Movie> topRatedMovies;
   final List<Movie> nowPlayingMovies;
   final List<Movie> upComingMovies;
 
-  MoviesByCategory({
+  MoviesByCategoryModel({
     required this.popularMovies,
     required this.topRatedMovies,
     required this.nowPlayingMovies,

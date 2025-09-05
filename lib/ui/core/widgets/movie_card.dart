@@ -4,7 +4,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class MovieCard extends ConsumerStatefulWidget {
-  const MovieCard({super.key});
+  final int id;
+  final String title;
+  final int year;
+  final String imageUrl;
+  final bool isFavorite;
+  final VoidCallback? onFavoriteTap;
+
+  const MovieCard({
+    super.key,
+    required this.id,
+    required this.title,
+    required this.year,
+    required this.imageUrl,
+    required this.isFavorite,
+    this.onFavoriteTap,
+  });
+
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _MovieCardState();
 }
@@ -21,8 +37,7 @@ class _MovieCardState extends ConsumerState<MovieCard> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CachedNetworkImage(
-                imageUrl:
-                    'https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/819.png',
+                imageUrl: widget.imageUrl,
                 imageBuilder: (context, imageProvider) => Container(
                   width: 148,
                   height: 184,
@@ -56,7 +71,7 @@ class _MovieCardState extends ConsumerState<MovieCard> {
               ),
               const SizedBox(height: 20),
               Text(
-                'Nome Filme',
+                widget.title,
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -65,7 +80,7 @@ class _MovieCardState extends ConsumerState<MovieCard> {
                 overflow: TextOverflow.ellipsis,
               ),
               Text(
-                '2020',
+                '${widget.year}',
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w400,
@@ -85,7 +100,7 @@ class _MovieCardState extends ConsumerState<MovieCard> {
               radius: 20,
               backgroundColor: Colors.white,
               child: IconButton(
-                onPressed: () {},
+                onPressed: widget.onFavoriteTap,
                 icon: Icon(
                   Icons.favorite,
                   size: 16,

@@ -9,8 +9,8 @@ part of 'movie_response.dart';
 MovieResponse _$MovieResponseFromJson(Map<String, dynamic> json) =>
     MovieResponse(
       page: (json['page'] as num).toInt(),
-      totalResult: (json['total_result'] as num).toInt(),
-      totalpages: (json['totalpages'] as num).toInt(),
+      totalResult: (json['total_result'] as num?)?.toInt(),
+      totalpages: (json['totalpages'] as num?)?.toInt(),
       results: (json['results'] as List<dynamic>)
           .map((e) => MovieItem.fromJson(e as Map<String, dynamic>))
           .toList(),

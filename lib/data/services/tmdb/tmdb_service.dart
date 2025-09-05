@@ -50,13 +50,13 @@ abstract class TmdbService {
     @Query('language') String language = 'pt-BR',
     @Query('page') int page = 1,
     @Query('sort_by') String sortBy = 'popularity.desc',
-    @Query('with_genres') String withGenres,
+    @Query('with_genres') String? withGenres,
   });
 
   @GET('/discover/{movie_id}?include_image_language=pt,null')
-  Future<MovieResponse> getMovieDetails({
+  Future<MovieResponse> getMovieDetails(
+    @Path('movie_id') int movieId, {
     @Query('language') String language = 'pt-BR',
-    @Path('movie_id') int movieId,
     @Query('append_to_response') String appendToResponse = '',
   });
 }

@@ -216,7 +216,7 @@ class _TmdbService implements TmdbService {
     String language = 'pt-BR',
     int page = 1,
     String sortBy = 'popularity.desc',
-    String withGenres,
+    String? withGenres,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -225,6 +225,7 @@ class _TmdbService implements TmdbService {
       r'sort_by': sortBy,
       r'with_genres': withGenres,
     };
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<MovieResponse>(
@@ -249,9 +250,9 @@ class _TmdbService implements TmdbService {
   }
 
   @override
-  Future<MovieResponse> getMovieDetails({
+  Future<MovieResponse> getMovieDetails(
+    int movieId, {
     String language = 'pt-BR',
-    int movieId,
     String appendToResponse = '',
   }) async {
     final _extra = <String, dynamic>{};

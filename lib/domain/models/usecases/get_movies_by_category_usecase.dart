@@ -2,7 +2,7 @@ import 'package:cinebox/data/repositories/tmdb/tmdb_repository.dart';
 import 'package:cinebox/domain/models/movie.dart';
 
 import '../../../core/result/result.dart';
-import '../movies_by_category.dart';
+import '../movies_by_category_model.dart';
 
 class GetMoviesByCategoryUsecase {
   final TmdbRepository _repository;
@@ -10,7 +10,7 @@ class GetMoviesByCategoryUsecase {
   GetMoviesByCategoryUsecase({required TmdbRepository repository})
     : _repository = repository;
 
-  Future<Result<MoviesByCategory>> execute() async {
+  Future<Result<MoviesByCategoryModel>> execute() async {
     final results = await Future.wait([
       _repository.getPopularMovies(),
       _repository.getTopRatedMovies(),
@@ -25,7 +25,7 @@ class GetMoviesByCategoryUsecase {
       Success<List<Movie>>(value: final upComing),
     ]) {
       return Success(
-        MoviesByCategory(
+        MoviesByCategoryModel(
           popularMovies: popular,
           topRatedMovies: topRated,
           nowPlayingMovies: nowPlaying,

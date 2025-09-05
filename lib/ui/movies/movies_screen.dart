@@ -1,15 +1,33 @@
-import 'package:cinebox/ui/movies/widgets/genres_box.dart';
-import 'package:cinebox/ui/movies/widgets/movies_by_gender.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../domain/models/movies_by_category_model.dart';
+import 'movies_view_model.dart';
+import 'widgets/genres_box.dart';
 import 'widgets/movies_appbar.dart';
+import 'widgets/movies_by_category.dart';
+import 'widgets/movies_by_gender.dart';
+import 'widgets/movies_by_search.dart';
 
-class MoviesScreen extends ConsumerWidget {
+class MoviesScreen extends ConsumerStatefulWidget {
   const MoviesScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ConsumerStatefulWidget> createState() => _MoviesScreenState();
+}
+
+class _MoviesScreenState extends ConsumerState<MoviesScreen> {
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(moviesViewModelProvider.notifier).fetchMoviesByCategory();
+    });
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final viewModel = ref.watch(moviesViewModelProvider);
     return CustomScrollView(
       slivers: [
         MoviesAppBar(),
@@ -20,7 +38,11 @@ class MoviesScreen extends ConsumerWidget {
           ),
         ),
         SliverToBoxAdapter(
-          child: MoviesByGender(),
+          child: switch (viewModel) {
+            MoviesEnum.byCategory => MoviesByCategory(),
+            MoviesEnum.bySearch => MoviesBySearch(),
+            MoviesEnum.byGenre => MoviesByGender(),
+          },
         ),
       ],
     );

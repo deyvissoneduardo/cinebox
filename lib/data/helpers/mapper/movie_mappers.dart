@@ -12,7 +12,7 @@ class MovieMappers {
             posterPath: movie.posterPath,
             backdropPath: movie.backdropPath,
             releaseDate: movie.releaseDate,
-            voteAvarage: movie.voteAvarage,
+            voteAvarage: movie.voteAvarage ?? 0.0,
             genderIds: movie.genderIds ?? [],
           ),
         )

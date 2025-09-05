@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 
+import '../../../domain/models/movie.dart';
 import '../../core/widgets/movie_card.dart';
 
 class MoviesBox extends StatelessWidget {
   final String title;
   final bool vertical;
+  final List<Movie> movies;
   const MoviesBox({
     super.key,
     required this.title,
+    required this.movies,
     this.vertical = false,
   });
 
@@ -34,11 +37,19 @@ class MoviesBox extends StatelessWidget {
               runSpacing: 20,
               runAlignment: WrapAlignment.center,
               children: [
-                MovieCard(),
-                MovieCard(),
-                MovieCard(),
-                MovieCard(),
-                MovieCard(),
+                for (var movie in movies)
+                  MovieCard(
+                    id: movie.id,
+                    imageUrl:
+                        'http://images.tmdb.org/t/p/w154/${movie.posterPath!}',
+                    title: movie.title,
+                    year:
+                        movie.releaseDate != null &&
+                            movie.releaseDate!.isNotEmpty
+                        ? DateTime.parse(movie.releaseDate!).year
+                        : DateTime.now().year,
+                    isFavorite: false,
+                  ),
               ],
             ),
           ),
@@ -46,14 +57,26 @@ class MoviesBox extends StatelessWidget {
             width: double.infinity,
             height: 253,
             child: ListView.builder(
-              itemCount: 10,
+              itemCount: movies.length,
               physics: BouncingScrollPhysics(),
               scrollDirection: Axis.horizontal,
               padding: EdgeInsets.only(left: 20),
               itemBuilder: (context, index) {
+                final movie = movies[index];
                 return Container(
                   margin: EdgeInsets.only(right: 16),
-                  child: MovieCard(),
+                  child: MovieCard(
+                    id: movie.id,
+                    imageUrl:
+                        'http://images.tmdb.org/t/p/w154/${movie.posterPath!}',
+                    title: movie.title,
+                    year:
+                        movie.releaseDate != null &&
+                            movie.releaseDate!.isNotEmpty
+                        ? DateTime.parse(movie.releaseDate!).year
+                        : DateTime.now().year,
+                    isFavorite: false,
+                  ),
                 );
               },
             ),

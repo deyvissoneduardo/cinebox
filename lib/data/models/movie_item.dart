@@ -10,7 +10,7 @@ class MovieItem {
   final List<int>? genderIds;
   final String? posterPath;
   final String? backdropPath;
-  final double voteAvarage;
+  final double? voteAvarage;
   final String? releaseDate;
 
   factory MovieItem.fromJson(Map<String, dynamic> json) =>
@@ -23,7 +23,7 @@ class MovieItem {
     this.genderIds,
     this.posterPath,
     this.backdropPath,
-    required this.voteAvarage,
+    this.voteAvarage,
     this.releaseDate,
   });
 

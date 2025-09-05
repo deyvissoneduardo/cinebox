@@ -15,7 +15,7 @@ MovieItem _$MovieItemFromJson(Map<String, dynamic> json) => MovieItem(
       .toList(),
   posterPath: json['poster_path'] as String?,
   backdropPath: json['backdrop_path'] as String?,
-  voteAvarage: (json['vote_avarage'] as num).toDouble(),
+  voteAvarage: (json['vote_avarage'] as num?)?.toDouble(),
   releaseDate: json['release_date'] as String?,
 );
 
