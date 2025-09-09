@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:cinebox/ui/core/theme/resource.dart';
+import 'package:cinebox/ui/movies/movies_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,6 +13,39 @@ class MoviesAppBar extends ConsumerStatefulWidget {
 }
 
 class _MoviesAppBarState extends ConsumerState<MoviesAppBar> {
+  Timer? _debounce;
+  final _searchEC = TextEditingController();
+  final _showClearIcon = ValueNotifier<bool>(false);
+
+  @override
+  void initState() {
+    super.initState();
+    _searchEC.addListener(() {
+      _showClearIcon.value = _searchEC.text.isNotEmpty;
+    });
+  }
+
+  void _onSearchChanged(String query) {
+    if (query.isEmpty) {
+      if (_debounce?.isActive ?? false) _debounce!.cancel();
+      ref.read(moviesViewModelProvider.notifier).fetchMoviesByCategory();
+      return;
+    }
+    if (_debounce?.isActive ?? false) _debounce!.cancel();
+
+    _debounce = Timer(const Duration(milliseconds: 500), () {
+      FocusScope.of(context).unfocus();
+      ref.read(moviesViewModelProvider.notifier).fetchMoviesBySearch(query);
+    });
+  }
+
+  @override
+  void dispose() {
+    _searchEC.dispose();
+    _debounce?.cancel();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return SliverAppBar(
@@ -33,8 +69,10 @@ class _MoviesAppBarState extends ConsumerState<MoviesAppBar> {
             horizontal: 24,
           ),
           child: TextFormField(
+            controller: _searchEC,
+            onChanged: _onSearchChanged,
             style: TextStyle(
-              color: Colors.grey[400],
+              color: Colors.black,
               fontWeight: FontWeight.w400,
               fontSize: 12,
             ),
@@ -54,6 +92,27 @@ class _MoviesAppBarState extends ConsumerState<MoviesAppBar> {
                 color: Colors.black,
                 fontWeight: FontWeight.w400,
                 fontSize: 12,
+              ),
+              suffixIcon: ValueListenableBuilder(
+                valueListenable: _showClearIcon,
+                builder: (context, value, child) {
+                  return Visibility(
+                    visible: value,
+                    child: IconButton(
+                      onPressed: () {
+                        _searchEC.clear();
+                        FocusScope.of(context).unfocus();
+                        ref
+                            .read(moviesViewModelProvider.notifier)
+                            .fetchMoviesByCategory();
+                      },
+                      icon: Icon(
+                        Icons.clear_sharp,
+                        color: Colors.black,
+                      ),
+                    ),
+                  );
+                },
               ),
               prefixIcon: Padding(
                 padding: const EdgeInsets.only(left: 8.0),

@@ -53,7 +53,7 @@ final class GetMoviesByCategoryUsecaseProvider
 }
 
 String _$getMoviesByCategoryUsecaseHash() =>
-    r'3ad07a739b0d71e0680c09c11a370bb2c6a5a9bb';
+    r'06a0415b34adb0a83603604759bd44ad28572072';
 
 @ProviderFor(getMoviesByGenreUsecase)
 const getMoviesByGenreUsecaseProvider = GetMoviesByGenreUsecaseProvider._();
@@ -101,7 +101,55 @@ final class GetMoviesByGenreUsecaseProvider
 }
 
 String _$getMoviesByGenreUsecaseHash() =>
-    r'20d2f5a3612934eb2db74aaec5cc9a8e3c174155';
+    r'b01deb9b6674c1ce62ae88da0b82201d2044e6e1';
+
+@ProviderFor(getMoviesByNameUsecase)
+const getMoviesByNameUsecaseProvider = GetMoviesByNameUsecaseProvider._();
+
+final class GetMoviesByNameUsecaseProvider
+    extends
+        $FunctionalProvider<
+          GetMoviesByNameUsecase,
+          GetMoviesByNameUsecase,
+          GetMoviesByNameUsecase
+        >
+    with $Provider<GetMoviesByNameUsecase> {
+  const GetMoviesByNameUsecaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'getMoviesByNameUsecaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$getMoviesByNameUsecaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<GetMoviesByNameUsecase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  GetMoviesByNameUsecase create(Ref ref) {
+    return getMoviesByNameUsecase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(GetMoviesByNameUsecase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<GetMoviesByNameUsecase>(value),
+    );
+  }
+}
+
+String _$getMoviesByNameUsecaseHash() =>
+    r'd1485e11ed55b1ce33cafb5c6c26536fa19a7043';
 
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

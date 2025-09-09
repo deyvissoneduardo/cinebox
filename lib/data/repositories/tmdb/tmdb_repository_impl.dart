@@ -107,11 +107,26 @@ class TmdbRepositoryImpl implements TmdbRepository {
   @override
   Future<Result<List<Movie>>> getMovieByGenres({required int genreId}) async {
     try {
-      final response = await _service.discoveryMovie(withGenres: genreId.toString());
+      final response = await _service.discoveryMovie(
+        withGenres: genreId.toString(),
+      );
       return Success(MovieMappers.mapToMovies(response));
     } on DioException catch (e) {
       log('Falha ao buscar getMovieByGenres: ${e.message}', error: e);
       return Failure(DataException('Erro ao buscar getMovieByGenres'));
+    }
+  }
+
+  @override
+  Future<Result<List<Movie>>> searchMovie({required String query}) async {
+    try {
+      final response = await _service.searchMovies(
+        query: query,
+      );
+      return Success(MovieMappers.mapToMovies(response));
+    } on DioException catch (e) {
+      log('Falha ao buscar searchMovie: ${e.message}', error: e);
+      return Failure(DataException('Erro ao buscar searchMovie'));
     }
   }
 }

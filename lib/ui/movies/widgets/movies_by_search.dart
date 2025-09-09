@@ -1,3 +1,4 @@
+import 'package:cinebox/ui/commands/search_movies_by_name_command.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -12,13 +13,27 @@ class MoviesBySearch extends ConsumerStatefulWidget {
 class _MoviesBySearchState extends ConsumerState<MoviesBySearch> {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(bottom: 130),
-      child: MoviesBox(
-        title: 'Filmes Encontrados',
-        vertical: true,
-        movies: [],
+    final movies = ref.watch(searchMoviesByNameCommandProvider);
+    return movies.when(
+      error: (error, stackTrace) => Center(
+        child: Text(
+          'Erro ao carregar filmes',
+          style: TextStyle(color: Colors.white),
+        ),
       ),
+      loading: () => Center(
+        child: CircularProgressIndicator(),
+      ),
+      data: (data) {
+        return Container(
+          margin: EdgeInsets.only(bottom: 130),
+          child: MoviesBox(
+            title: 'Filmes Encontrados',
+            vertical: true,
+            movies: data,
+          ),
+        );
+      },
     );
   }
 }
