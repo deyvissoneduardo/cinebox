@@ -1,8 +1,8 @@
 import 'package:cinebox/data/repositories/tmdb/tmdb_repository.dart';
 import 'package:cinebox/domain/models/movie.dart';
 
-import '../../../core/result/result.dart';
-import '../movies_by_category_model.dart';
+import '../../core/result/result.dart';
+import '../models/movies_by_category_model.dart';
 
 class GetMoviesByCategoryUsecase {
   final TmdbRepository _repository;

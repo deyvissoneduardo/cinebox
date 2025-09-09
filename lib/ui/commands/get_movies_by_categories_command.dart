@@ -1,5 +1,5 @@
 import 'package:cinebox/core/result/result.dart';
-import 'package:cinebox/domain/models/usecases/user_cases_providers.dart';
+import 'package:cinebox/domain/usecases/user_cases_providers.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../domain/models/movies_by_category_model.dart';

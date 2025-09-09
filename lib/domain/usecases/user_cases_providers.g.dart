@@ -55,5 +55,53 @@ final class GetMoviesByCategoryUsecaseProvider
 String _$getMoviesByCategoryUsecaseHash() =>
     r'3ad07a739b0d71e0680c09c11a370bb2c6a5a9bb';
 
+@ProviderFor(getMoviesByGenreUsecase)
+const getMoviesByGenreUsecaseProvider = GetMoviesByGenreUsecaseProvider._();
+
+final class GetMoviesByGenreUsecaseProvider
+    extends
+        $FunctionalProvider<
+          GetMoviesByGenreUsecase,
+          GetMoviesByGenreUsecase,
+          GetMoviesByGenreUsecase
+        >
+    with $Provider<GetMoviesByGenreUsecase> {
+  const GetMoviesByGenreUsecaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'getMoviesByGenreUsecaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$getMoviesByGenreUsecaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<GetMoviesByGenreUsecase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  GetMoviesByGenreUsecase create(Ref ref) {
+    return getMoviesByGenreUsecase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(GetMoviesByGenreUsecase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<GetMoviesByGenreUsecase>(value),
+    );
+  }
+}
+
+String _$getMoviesByGenreUsecaseHash() =>
+    r'20d2f5a3612934eb2db74aaec5cc9a8e3c174155';
+
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

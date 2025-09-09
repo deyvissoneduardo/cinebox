@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../domain/models/movies_by_category_model.dart';
 import 'movies_view_model.dart';
 import 'widgets/genres_box.dart';
 import 'widgets/movies_appbar.dart';

@@ -1,6 +1,8 @@
 import 'package:cinebox/ui/commands/get_movies_by_categories_command.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../commands/get_movies_by_genre_command.dart';
+
 part 'movies_view_model.g.dart';
 
 enum MoviesEnum { byCategory, bySearch, byGenre }
@@ -18,5 +20,10 @@ class MoviesViewModel extends _$MoviesViewModel {
   Future<void> fetchMoviesByCategory() async {
     changeView(MoviesEnum.byCategory);
     ref.read(getMoviesByCategoriesCommandProvider.notifier).execute();
+  }
+
+  Future<void> fetchMoviesByGenre(int genreId) async {
+    changeView(MoviesEnum.byGenre);
+    ref.read(getMoviesByGenreCommandProvider.notifier).execute(genreId);
   }
 }

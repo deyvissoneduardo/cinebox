@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:cinebox/core/result/result.dart';
 import 'package:cinebox/data/exceptions/data_exception.dart';
 import 'package:cinebox/data/services/tmdb/tmdb_service.dart';
+import 'package:cinebox/domain/models/genre.dart';
 import 'package:cinebox/domain/models/movie.dart';
 import 'package:dio/dio.dart';
 
@@ -83,6 +84,34 @@ class TmdbRepositoryImpl implements TmdbRepository {
     } on DioException catch (e) {
       log('Falha ao buscar getUpComingMovies: ${e.message}', error: e);
       return Failure(DataException('Erro ao buscar getUpComingMovies'));
+    }
+  }
+
+  @override
+  Future<Result<List<Genre>>> getGenres() async {
+    try {
+      final response = await _service.getMoviesGenres();
+      final genres = response.genres
+          .map(
+            (e) => Genre(id: e.id, name: e.name),
+          )
+          .toSet()
+          .toList();
+      return Success(genres);
+    } on DioException catch (e) {
+      log('Falha ao buscar getGenres: ${e.message}', error: e);
+      return Failure(DataException('Erro ao buscar getGenres'));
+    }
+  }
+
+  @override
+  Future<Result<List<Movie>>> getMovieByGenres({required int genreId}) async {
+    try {
+      final response = await _service.discoveryMovie(withGenres: genreId.toString());
+      return Success(MovieMappers.mapToMovies(response));
+    } on DioException catch (e) {
+      log('Falha ao buscar getMovieByGenres: ${e.message}', error: e);
+      return Failure(DataException('Erro ao buscar getMovieByGenres'));
     }
   }
 }
